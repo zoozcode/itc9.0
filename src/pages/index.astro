@@ -16,7 +16,7 @@ const socials = [
   <title>{title}</title><meta name="description" content={desc} />
   <link rel="icon" type="image/x-icon" href="/assets/itc.png">
   <meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:type" content="website" />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
   {site.gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>}
   {site.gaId && <script is:inline define:vars={{ id: site.gaId }}>window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",id);</script>}
 </head>
@@ -199,7 +199,13 @@ const socials = [
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:4rem}
 body{margin:0;font:1rem/1.6 Nunito,sans-serif;color:#fff;overflow-x:hidden}
 body,.dark{background:var(--blue) radial-gradient(circle,transparent 8px,#ffffff1c 9px 11px,transparent 12px) 0 0/44px 44px}.dark{background-color:var(--navy)}
-.px{font-family:"Pixelify Sans",monospace;line-height:1.1;text-transform:uppercase}img{max-width:100%;height:auto}a{color:inherit}ul,ol{list-style:none;padding:0}h3{margin:.3rem 0}
+.px {
+  font-family: "Press Start 2P", monospace;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  image-rendering: pixelated;
+}img{max-width:100%;height:auto}a{color:inherit}ul,ol{list-style:none;padding:0}h3{margin:.3rem 0}
 header,footer{background:var(--navy)}header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.6rem max(1rem,(100% - 1100px)/2)}
 .brand{color:var(--yellow);font-size:1.7rem;display:flex;align-items:center;gap:.5rem}.brand img{width:36px}
 #menu{background:var(--yellow);border:0;border-radius:4px;padding:.4rem .7rem}nav{display:none;width:100%;flex-direction:column;gap:1rem;padding-top:1rem}nav.open{display:flex}nav a{text-decoration:none;font-weight:700}
@@ -270,5 +276,31 @@ footer.ft a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 #kategori dd{margin:0;font-weight:800;font-size:1.15rem}
 #kategori .meta .cta{margin:0}
 @media(max-width:799px){#kategori .meta .cta{width:100%}}
+/* MINECRAFT PIXEL TYPOGRAPHY */
+
+h1.px {
+  font-size: clamp(1.5rem, 4vw, 2.8rem);
+  line-height: 1.5;
+}
+
+h2.px {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  line-height: 1.6;
+}
+
+h3.px {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  line-height: 1.6;
+}
+
+.brand.px {
+  font-size: 1.1rem;
+  letter-spacing: -1px;
+}
+
+.px {
+  font-family: "Press Start 2P", monospace;
+  font-weight: 400;
+}
 </style>
 </body></html>
