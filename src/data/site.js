@@ -1,6 +1,6 @@
 export const site = {
   register: "https://events.hmtiudinus.org/events/itc-9",
-  guidebook: "#", // isi link guidebook
+  guidebook: "https://drive.google.com/drive/folders/1-uN-R9Rm0lC4KDNLJO_eZ6ZwJAYt0Su1", // isi link guidebook
   video: "", // URL embed teaser, mis. https://www.youtube.com/embed/ID
   gaId: "", // G-XXXXXXX
   deadline: "2027-01-06T23:59:59+07:00",

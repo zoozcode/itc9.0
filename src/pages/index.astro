@@ -1,13 +1,20 @@
 ---
 import { site, timeline, faq, contacts } from "../data/site.js";
-const title = "IT Competition 9.0 – HM-TI UDINUS";
+import { siInstagram, siWhatsapp } from "simple-icons";
+const title = "IT Competition 9.0 – HMTI UDINUS";
 const desc = "Empowering Ideas into Digital Reality. Lomba Web Development, pendaftaran sampai 6 Januari 2027.";
 const nav = [["tentang","Tentang"],["kategori","Kategori"],["timeline","Timeline"],["daftar","Cara Daftar"],["faq","FAQ"]];
+const socials = [
+  { label: "Instagram @hmtiudinus", href: "https://instagram.com/hmtiudinus", path: siInstagram.path },
+  { label: "WhatsApp panitia", href: `https://wa.me/${contacts[0][2]}`, path: siWhatsapp.path },
+  { label: "Email udinus.hmti@gmail.com", href: "mailto:udinus.hmti@gmail.com", path: "M2 4h20v16H2V4zm10 9L4.5 7.5v10h15v-10L12 13zm0-2.5L18.5 6h-13l6.5 4.5z" },
+];
 ---
 <html lang="id">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{title}</title><meta name="description" content={desc} />
+  <link rel="icon" type="image/x-icon" href="/assets/itc.png">
   <meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:type" content="website" />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet" />
   {site.gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>}
@@ -23,7 +30,7 @@ const nav = [["tentang","Tentang"],["kategori","Kategori"],["timeline","Timeline
 <section class="hero">
   <div class="studs" data-speed="0.4"></div>
   <div>
-    <img class="logos" src="/assets/logos.webp" alt="Logo UDINUS, Unggul, peringkat, HM-TI, dan ITC" />
+    <img class="logos" src="/assets/logos.webp" alt="Logo UDINUS, Unggul, peringkat, HMTI, dan ITC" />
     <div class="logo" role="img" aria-label="IT 9.0 Competition">{Array.from({length:24},(_,i) => <i style={`--x:${i%6};--y:${Math.floor(i/6)}`}></i>)}</div>
     <h1 class="px" id="status">Pendaftaran Dibuka</h1>
     <p><strong>Empowering Ideas into Digital Reality</strong></p>
@@ -53,8 +60,13 @@ const nav = [["tentang","Tentang"],["kategori","Kategori"],["timeline","Timeline
   <div class="brick card rise">
     <h3 class="big"><span class="badge">Kategori tahun ini</span> Web Development</h3>
     <div class="two"><div class="brick"><span class="badge">Untuk siswa</span><h3 class="big">Frontend</h3>Pelajar SMA/SMK sederajat</div><div class="brick dk"><span class="badge">Untuk mahasiswa</span><h3 class="big">Fullstack</h3>Mahasiswa D3, D4, dan S1</div></div>
-    <p>Tim <strong>2–4 orang</strong>. Biaya <strong>Rp50.012 per tim</strong>.</p>
-    <p class="cta"><a class="btn" data-cta="daftar" href={site.register}>Daftar Sekarang</a><a class="btn white" data-cta="guidebook" href={site.guidebook}>Unduh Guidebook</a></p>
+    <div class="meta">
+      <dl>
+        <div><dt>Tim</dt><dd>2–4 orang</dd></div>
+        <div><dt>Biaya</dt><dd>Rp50.012 per tim</dd></div>
+      </dl>
+      <p class="cta"><a class="btn" data-cta="daftar" href={site.register}>Daftar Sekarang</a><a class="btn white" data-cta="guidebook" href={site.guidebook}>Unduh Guidebook</a></p>
+    </div>
   </div>
 </section>
 
@@ -70,7 +82,7 @@ const nav = [["tentang","Tentang"],["kategori","Kategori"],["timeline","Timeline
   <div class="two">
     <div>
       <ol class="steps">{["Registrasi di events.hmtiudinus.org/events/itc-9","Bentuk tim berisi 2–4 orang","Pelajari guidebook dan patuhi peraturan lomba"].map((t,i) => <li class="brick wh rise"><b class="px">{i+1}</b>{t}</li>)}</ol>
-      <p class="cta"><a class="btn dk" data-cta="daftar" href={site.register}>Daftar di Platform Event HMTI</a><a class="btn white" data-cta="guidebook" href={site.guidebook}>Unduh Guidebook</a></p>
+      <p class="cta"><a class="btn dk" data-cta="daftar" href={site.register}>Daftar Sekarang di Platform HMTI</a><a class="btn white" data-cta="guidebook" href={site.guidebook}>Unduh Guidebook</a></p>
     </div>
     <div class="fees"><div class="brick dk">Biaya registrasi<b>Rp50.012</b>per tim</div><div class="brick rd">Total hadiah<b>Jutaan Rupiah</b></div></div>
   </div>
@@ -100,7 +112,32 @@ const nav = [["tentang","Tentang"],["kategori","Kategori"],["timeline","Timeline
   {faq.map(([q,j],i) => <details open={i===0}><summary>{q}</summary><p>{j}</p></details>)}</div>
 </section>
 </main>
-<footer><b class="px brand"><img src="/assets/shield.webp" alt="" />ITC 9.0</b><p>Empowering Ideas into Digital Reality</p><p><a href="https://instagram.com/hmtiudinus">Instagram @hmtiudinus</a> <a href="https://hmtiudinus.org">hmtiudinus.org</a> <a href="mailto:udinus.hmti@gmail.com">udinus.hmti@gmail.com</a></p><small>HM-TI Universitas Dian Nuswantoro, dalam rangkaian Dinus Fest 2027</small></footer>
+
+<footer class="ft">
+  <div class="cols">
+    <div>
+      <b class="px brand"><img src="/assets/itc.png" alt="" />ITC 9.0</b>
+      <p>Empowering Ideas into Digital Reality</p>
+    </div>
+    <div>
+      <h3>Jelajahi</h3>
+      <ul>{nav.map(([id,t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ul>
+    </div>
+    <div>
+      <h3>Informasi</h3>
+      <ul>
+        <li><a href={site.register}>Daftar Sekarang</a></li>
+        <li><a href={site.guidebook}>Guidebook</a></li>
+        <li><a href="https://hmtiudinus.org">hmtiudinus.org</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ikuti Kami</h3>
+      <ul class="soc">{socials.map((s) => <li><a href={s.href} aria-label={s.label} title={s.label}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.path} /></svg></a></li>)}</ul>
+    </div>
+  </div>
+  <small style="text-align: center">HMTI Universitas Dian Nuswantoro, dalam rangkaian Dinus Fest 2027</small>
+</footer>
 
 <script>
   const $$ = (s) => document.querySelectorAll(s);
@@ -115,7 +152,6 @@ const nav = [["tentang","Tentang"],["kategori","Kategori"],["timeline","Timeline
   box.querySelector("b")!.textContent = String(d || "<1");
   if (d < 0) { box.hidden = true; document.getElementById("status")!.textContent = "Pendaftaran Ditutup"; }
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  
 
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
   $$(".stairs li").forEach((li) => { const d = (li as HTMLElement).dataset; li.querySelector("em")!.hidden = !(today >= d.s! && today <= d.e!); });
@@ -184,7 +220,6 @@ h1,h2{font-size:clamp(2.4rem,6vw,3.6rem);margin:0 0 .5rem;color:var(--yellow);te
 .video,iframe{display:grid;place-content:center;text-align:center;width:100%;aspect-ratio:16/9;border:3px solid #fff;font-size:2rem}.poster{display:none}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.slots li{background:#ddd;border:2px solid var(--navy);box-shadow:0 4px 0 var(--navy);text-align:center;padding:1rem 0}
 details{border:2px solid var(--navy);border-radius:6px;box-shadow:0 5px 0 var(--navy);padding:.9rem 1.2rem;margin-bottom:1.2rem}details[open]{background:var(--yellow)}summary{display:flex;justify-content:space-between;gap:1rem;font-weight:800;cursor:pointer}summary::after{content:"+"}[open] summary::after{content:"−"}
-footer a{display:inline-block;margin-right:1.2rem}
 @media(min-width:800px){#menu{display:none}nav{display:flex;width:auto;flex-direction:row;align-items:center;gap:1.6rem;padding:0}
 .hero,.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}.faq{grid-template-columns:1fr 2.5fr;align-items:start}
 .two{grid-template-columns:1fr 1fr}.teaser{grid-template-columns:2.7fr 1fr;align-items:center}.poster{display:block}
@@ -207,5 +242,33 @@ footer a{display:inline-block;margin-right:1.2rem}
 .wall{position:relative;z-index:1;margin-top:-22px}.wall div{display:flex;height:42px}.wall i{flex:1;background:#fff;border:2px solid var(--navy);border-radius:4px}
 .two>.brick{transition:translate .2s}.two>.brick:hover{translate:0 -4px}.two>.brick:active{translate:0 3px}.btn:active{transform:translateY(4px)}
 @keyframes pulse{50%{scale:1.05}}
+/* footer hitam */
+footer.ft{position:relative;background:#000;color:#fff;padding-top:4rem}
+.ft::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(90deg,#f8be02 0 56px,#d60201 56px 112px,#01559e 112px 168px,#fff 168px 224px)}
+.ft .cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 1.5rem}.ft .cols>div:first-child{grid-column:1/-1}
+.ft h3{font-size:1.05rem;color:var(--yellow);margin:0 0 1rem}.ft ul{margin:0}.ft li{margin-bottom:.6rem}
+footer.ft a{text-decoration:none;color:#d4d4d4;transition:color .2s,translate .2s,box-shadow .2s}footer.ft a:hover{color:#fff;text-decoration:underline}
+.ft .soc{display:flex;flex-wrap:wrap;gap:.8rem}
+footer.ft .soc a{display:grid;place-items:center;width:48px;height:48px;border-radius:8px;background:#222;box-shadow:0 5px 0 #555}
+footer.ft .soc a:hover{background:var(--yellow);color:#000;translate:0 -4px;box-shadow:0 8px 0 var(--red)}
+.ft svg{width:24px;height:24px;fill:currentColor}
+footer.ft a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.ft small{display:block;margin-top:3rem;padding-top:1.5rem;border-top:1px solid #333;color:#aaa}
+@media(min-width:800px){.ft .cols{grid-template-columns:2fr 1fr 1fr 1fr}.ft .cols>div:first-child{grid-column:auto}}
+/* kategori sesuai Figma */
+#kategori>p{max-width:28rem}
+#kategori .card{margin-top:2rem;padding:1.5rem}
+#kategori .card>h3{margin:0 0 2rem}
+#kategori .badge{text-transform:uppercase;margin-right:.6rem}
+#kategori .two .brick .badge{margin:0}
+#kategori .brick::before{width:150px;height:10px;top:-11px;left:12px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,var(--c) 2px 20px,var(--navy) 20px 22px,transparent 22px 32px);border-radius:0}
+#kategori .brick::after{content:"";position:absolute;left:12px;top:-11px;width:150px;height:2px;background:repeating-linear-gradient(90deg,var(--navy) 0 22px,transparent 22px 32px)}
+#kategori .two .brick::before,#kategori .two .brick::after{width:118px}
+#kategori .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem}
+#kategori dl{display:flex;gap:2.5rem;margin:0}
+#kategori dt{font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--blue)}
+#kategori dd{margin:0;font-weight:800;font-size:1.15rem}
+#kategori .meta .cta{margin:0}
+@media(max-width:799px){#kategori .meta .cta{width:100%}}
 </style>
 </body></html>
