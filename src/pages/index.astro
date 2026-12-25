@@ -1,0 +1,211 @@
+---
+import { site, timeline, faq, contacts } from "../data/site.js";
+const title = "IT Competition 9.0 – HM-TI UDINUS";
+const desc = "Empowering Ideas into Digital Reality. Lomba Web Development, pendaftaran sampai 6 Januari 2027.";
+const nav = [["tentang","Tentang"],["kategori","Kategori"],["timeline","Timeline"],["daftar","Cara Daftar"],["faq","FAQ"]];
+---
+<html lang="id">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title><meta name="description" content={desc} />
+  <meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:type" content="website" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet" />
+  {site.gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>}
+  {site.gaId && <script is:inline define:vars={{ id: site.gaId }}>window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",id);</script>}
+</head>
+<body>
+<header>
+  <b class="px brand"><img src="/assets/shield.webp" alt="" />ITC 9.0</b>
+  <button id="menu" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav">{nav.map(([id,t]) => <a href={`#${id}`}>{t}</a>)}<a class="btn" data-cta="daftar" href={site.register}>Daftar</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="studs" data-speed="0.4"></div>
+  <div>
+    <img class="logos" src="/assets/logos.webp" alt="Logo UDINUS, Unggul, peringkat, HM-TI, dan ITC" />
+    <div class="logo" role="img" aria-label="IT 9.0 Competition">{Array.from({length:24},(_,i) => <i style={`--x:${i%6};--y:${Math.floor(i/6)}`}></i>)}</div>
+    <h1 class="px" id="status">Pendaftaran Dibuka</h1>
+    <p><strong>Empowering Ideas into Digital Reality</strong></p>
+    <div id="count" data-end={site.deadline}><b>--</b><span><strong>hari lagi</strong><br />pendaftaran ditutup 6 Jan 2027</span></div>
+    <p class="cta"><a class="btn" data-cta="daftar" href={site.register}>Daftar Sekarang</a><a class="btn white" data-cta="guidebook" href={site.guidebook}>Unduh Guidebook</a></p>
+  </div>
+  <div class="stage">
+    <div class="float" data-speed="-0.15">{["#f8be02","#d60201","#f8be02","#fff"].map((c,i) => <i class={`brick fb f${i}`} style={`--c:${c}`}></i>)}</div>
+    <div data-speed="0.05"><img class="bob" src="/assets/robot.webp" alt="Maskot robot komputer ITC" /></div>
+    <div class="wall" data-speed="0.12">{[4,5].map((n) => <div>{Array.from({length:n},() => <i></i>)}</div>)}</div>
+  </div>
+</section>
+
+<section id="tentang" class="light split">
+  <div>
+    <h2 class="px">Tentang</h2>
+    <p>IT Competition (ITC) 9.0 diselenggarakan oleh Himpunan Mahasiswa Teknik Informatika Universitas Dian Nuswantoro, dalam rangkaian Dinus Fest 2027.</p>
+    <p class="blue-text">Empowering Ideas into Digital Reality</p>
+    <ul class="stats">{[["1","kategori lomba"],["2–4","orang per tim"],["5","tahap lomba"]].map(([n,t],i) => <li class={`brick rise s${i}`}><b class="px">{n}</b>{t}</li>)}</ul>
+  </div>
+  <img data-speed="0.05" src="/assets/maskot-tentang.webp" loading="lazy" alt="Maskot ITC melambaikan tangan" />
+</section>
+
+<section id="kategori">
+  <h2 class="px">Kategori</h2>
+  <p>Satu kategori lomba tahun ini, dengan dua jalur sesuai jenjang peserta.</p>
+  <div class="brick card rise">
+    <h3 class="big"><span class="badge">Kategori tahun ini</span> Web Development</h3>
+    <div class="two"><div class="brick"><span class="badge">Untuk siswa</span><h3 class="big">Frontend</h3>Pelajar SMA/SMK sederajat</div><div class="brick dk"><span class="badge">Untuk mahasiswa</span><h3 class="big">Fullstack</h3>Mahasiswa D3, D4, dan S1</div></div>
+    <p>Tim <strong>2–4 orang</strong>. Biaya <strong>Rp50.012 per tim</strong>.</p>
+    <p class="cta"><a class="btn" data-cta="daftar" href={site.register}>Daftar Sekarang</a><a class="btn white" data-cta="guidebook" href={site.guidebook}>Unduh Guidebook</a></p>
+  </div>
+</section>
+
+<section id="timeline" class="light">
+  <h2 class="px">Timeline</h2>
+  <p>Lima tahap dari pendaftaran sampai hari lomba.</p>
+  <ol class="stairs">{timeline.map(([n,d,s,e],i) => <li class={`brick rise t${i}`} style={`--i:${i}`} data-s={s} data-e={e}><b class="px">0{i+1}</b><h3>{n}</h3>{d}<br /><em hidden>Berjalan</em></li>)}</ol>
+</section>
+
+<section id="daftar" class="yel">
+  <h2 class="px">Cara Daftar</h2>
+  <p>Tiga langkah, biaya, dan hadiah dalam satu tempat.</p>
+  <div class="two">
+    <div>
+      <ol class="steps">{["Registrasi di events.hmtiudinus.org/events/itc-9","Bentuk tim berisi 2–4 orang","Pelajari guidebook dan patuhi peraturan lomba"].map((t,i) => <li class="brick wh rise"><b class="px">{i+1}</b>{t}</li>)}</ol>
+      <p class="cta"><a class="btn dk" data-cta="daftar" href={site.register}>Daftar di Platform Event HMTI</a><a class="btn white" data-cta="guidebook" href={site.guidebook}>Unduh Guidebook</a></p>
+    </div>
+    <div class="fees"><div class="brick dk">Biaya registrasi<b>Rp50.012</b>per tim</div><div class="brick rd">Total hadiah<b>Jutaan Rupiah</b></div></div>
+  </div>
+</section>
+
+<section class="dark">
+  <h2 class="px">Teaser</h2>
+  <p>Tonton gambaran singkat ITC 9.0.</p>
+  <div class="teaser">
+    {site.video ? <iframe src={site.video} title="Teaser ITC 9.0" loading="lazy" allowfullscreen></iframe> : <div class="video px">▶<br />Teaser</div>}
+    <img class="poster" src="/assets/poster.webp" loading="lazy" alt="Poster teaser ITC 9.0" />
+  </div>
+</section>
+
+<section class="light">
+  {["Didukung Oleh","Media Partner"].map(g => <Fragment><h2 class="px">{g}</h2><ul class="slots">{Array.from({length:6},() => <li>Logo</li>)}</ul></Fragment>)}
+</section>
+
+<section>
+  <h2 class="px">Narahubung</h2>
+  <p>Hubungi panitia lewat WhatsApp.</p>
+  <ul class="grid two">{contacts.map(([n,r,wa,tel]) => <li class="brick wh"><h3 class="big">{n}</h3><p>{r}<br />{tel}</p><a class="btn" data-cta="whatsapp" href={`https://wa.me/${wa}`}>Chat WhatsApp</a></li>)}</ul>
+</section>
+
+<section id="faq" class="light split faq">
+  <div><h2 class="px">FAQ</h2><p>Pertanyaan yang paling sering ditanyakan.</p></div><div>
+  {faq.map(([q,j],i) => <details open={i===0}><summary>{q}</summary><p>{j}</p></details>)}</div>
+</section>
+</main>
+<footer><b class="px brand"><img src="/assets/shield.webp" alt="" />ITC 9.0</b><p>Empowering Ideas into Digital Reality</p><p><a href="https://instagram.com/hmtiudinus">Instagram @hmtiudinus</a> <a href="https://hmtiudinus.org">hmtiudinus.org</a> <a href="mailto:udinus.hmti@gmail.com">udinus.hmti@gmail.com</a></p><small>HM-TI Universitas Dian Nuswantoro, dalam rangkaian Dinus Fest 2027</small></footer>
+
+<script>
+  const $$ = (s) => document.querySelectorAll(s);
+  const menu = document.getElementById("menu"), nav = document.getElementById("nav");
+  const toggle = (open) => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", String(open)); };
+  menu.onclick = () => toggle(!nav.classList.contains("open"));
+  nav.onclick = () => toggle(false);
+  $$("[data-cta]").forEach((el) => el.addEventListener("click", () => (window as any).gtag?.("event", "cta_" + (el as HTMLElement).dataset.cta)));
+
+  const box = document.getElementById("count")!, end = +new Date(box.dataset.end!);
+  const d = Math.floor((end - Date.now()) / 864e5);
+  box.querySelector("b")!.textContent = String(d || "<1");
+  if (d < 0) { box.hidden = true; document.getElementById("status")!.textContent = "Pendaftaran Ditutup"; }
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  
+
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
+  $$(".stairs li").forEach((li) => { const d = (li as HTMLElement).dataset; li.querySelector("em")!.hidden = !(today >= d.s! && today <= d.e!); });
+
+  if (!calm) {
+    $$("main section:not(.hero) :is(h2, p, .brick, .slots li, details)").forEach((el) => {
+      if (el.parentElement!.closest(".brick, details")) return;
+      el.classList.add("rise");
+      (el as HTMLElement).style.setProperty("--i", String([...el.parentElement!.children].indexOf(el) % 5));
+    });
+    box.querySelector("b")!.animate([{ transform: "rotateX(90deg)" }, { transform: "none" }], 500);
+    document.body.classList.add("motion");
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }));
+    $$(".rise").forEach((el) => io.observe(el));
+    const k = innerWidth < 800 ? 0.3 : 1;
+    addEventListener("scroll", () => requestAnimationFrame(() => $$("[data-speed]").forEach((el) => {
+      const h = el as HTMLElement, r = h.closest("section")!.getBoundingClientRect();
+      h.style.transform = `translateY(${-r.top * Number(h.dataset.speed) * k}px)`;
+    })), { passive: true });
+  }
+
+  $$(".btn").forEach((el) => el.addEventListener("click", (ev) => {
+    const a = el as HTMLAnchorElement, e = ev as MouseEvent;
+    if (calm || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const r = a.getBoundingClientRect(), colors = ["#f8be02", "#d60201", "#ffffff", "#01559e"];
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement("i"), c = colors[i % 4], w = 14 + (i % 3) * 6;
+      b.className = "bit";
+      b.style.cssText = `left:${r.left + Math.random() * (r.width - w)}px;top:${r.top + Math.random() * r.height / 2}px;width:${w}px;background:${c};color:${c}`;
+      document.body.append(b);
+      const x = (Math.random() - 0.5) * 240, spin = (Math.random() - 0.5) * 720;
+      b.animate([
+        { transform: "none", opacity: 1, easing: "ease-out" },
+        { transform: `translate(${x * 0.6}px, ${-40 - Math.random() * 80}px) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.4, easing: "ease-in" },
+        { transform: `translate(${x}px, ${90 + Math.random() * 80}px) rotate(${spin}deg)`, opacity: 0 },
+      ], { duration: 600, fill: "forwards" }).onfinish = () => b.remove();
+    }
+    a.animate([{ opacity: 0, transform: "scale(.85)" }, { opacity: 0, offset: 0.7 }, { opacity: 1, transform: "none" }], 600);
+    if (a.getAttribute("href") !== "#") setTimeout(() => location.assign(a.href), 500);
+  }));
+</script>
+<style is:global>
+:root{--blue:#01559e;--navy:#01054f;--yellow:#f8be02;--red:#d60201}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;font:1rem/1.6 Nunito,sans-serif;color:#fff;overflow-x:hidden}
+body,.dark{background:var(--blue) radial-gradient(circle,transparent 8px,#ffffff1c 9px 11px,transparent 12px) 0 0/44px 44px}.dark{background-color:var(--navy)}
+.px{font-family:"Pixelify Sans",monospace;line-height:1.1;text-transform:uppercase}img{max-width:100%;height:auto}a{color:inherit}ul,ol{list-style:none;padding:0}h3{margin:.3rem 0}
+header,footer{background:var(--navy)}header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.6rem max(1rem,(100% - 1100px)/2)}
+.brand{color:var(--yellow);font-size:1.7rem;display:flex;align-items:center;gap:.5rem}.brand img{width:36px}
+#menu{background:var(--yellow);border:0;border-radius:4px;padding:.4rem .7rem}nav{display:none;width:100%;flex-direction:column;gap:1rem;padding-top:1rem}nav.open{display:flex}nav a{text-decoration:none;font-weight:700}
+section,footer{padding:3.5rem max(1rem,(100% - 1100px)/2)}.light{background:#fff;color:var(--navy)}.yel{background:var(--yellow);color:var(--navy)}
+h1,h2{font-size:clamp(2.4rem,6vw,3.6rem);margin:0 0 .5rem;color:var(--yellow);text-shadow:4px 4px 0 var(--navy)}.light h2,.yel h2{color:var(--navy);text-shadow:none}
+.logos{width:200px;border-radius:99px;display:block}.logo{width:min(100%,360px);display:block;margin:1rem 0}
+#count{display:inline-flex;gap:1rem;align-items:center;background:#fff;color:var(--navy);padding:.5rem 1.2rem;box-shadow:0 5px 0 var(--navy);line-height:1.3}#count>b{font-size:3rem;color:var(--red)}
+.cta{display:flex;flex-wrap:wrap;gap:1rem}.btn{display:inline-block;text-align:center;background:var(--yellow);color:var(--navy);font-weight:800;text-decoration:none;padding:.7rem 1.2rem;border-radius:4px;border:2px solid var(--navy);box-shadow:0 5px 0 var(--navy);transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.white{background:#fff}.btn.dk{background:var(--navy);color:#fff}
+.brick{--c:var(--yellow);position:relative;background:var(--c);color:var(--navy);padding:1.2rem;border:2px solid var(--navy);border-radius:6px;box-shadow:0 5px 0 var(--navy)}
+.brick::before{content:"";position:absolute;left:14px;top:-10px;width:86px;height:8px;background:repeating-linear-gradient(90deg,var(--c) 0 22px,transparent 22px 32px)}
+.wh,.card,.s2{--c:#fff}.dk,.t4{--c:var(--navy);color:#fff}.rd{--c:var(--red);color:#fff}.s0,.t2,.t3{--c:var(--blue);color:#fff}
+.big{font-size:1.8rem;line-height:1.2}.badge{display:inline-block;background:var(--red);color:#fff;font-size:.7rem;padding:.1rem .5rem;border-radius:3px;vertical-align:middle}.brick .brick .badge{background:var(--navy)}.brick .dk .badge{background:var(--yellow);color:var(--navy)}
+.two,.stairs,.teaser{display:grid;gap:1.5rem}.split{display:grid;gap:2rem}.blue-text{color:var(--blue);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;text-align:center}.stats b{display:block;font-size:2.4rem}
+.stairs b{font-size:2.4rem;color:var(--yellow)}.stairs .t0 b,.stairs .t1 b{color:var(--navy)}.stairs em{display:inline-block;background:var(--red);color:#fff;font:800 .7rem Nunito;padding:0 .5rem;text-transform:uppercase}
+.steps{display:grid;gap:1.2rem}.steps li{display:flex;gap:1rem;align-items:center;font-weight:800}.steps b{background:var(--navy);color:var(--yellow);padding:.3rem .8rem;font-size:1.5rem}
+.fees{display:grid;gap:1.5rem;align-content:start}.fees b{display:block;font-size:2.4rem}
+.video,iframe{display:grid;place-content:center;text-align:center;width:100%;aspect-ratio:16/9;border:3px solid #fff;font-size:2rem}.poster{display:none}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.slots li{background:#ddd;border:2px solid var(--navy);box-shadow:0 4px 0 var(--navy);text-align:center;padding:1rem 0}
+details{border:2px solid var(--navy);border-radius:6px;box-shadow:0 5px 0 var(--navy);padding:.9rem 1.2rem;margin-bottom:1.2rem}details[open]{background:var(--yellow)}summary{display:flex;justify-content:space-between;gap:1rem;font-weight:800;cursor:pointer}summary::after{content:"+"}[open] summary::after{content:"−"}
+footer a{display:inline-block;margin-right:1.2rem}
+@media(min-width:800px){#menu{display:none}nav{display:flex;width:auto;flex-direction:row;align-items:center;gap:1.6rem;padding:0}
+.hero,.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}.faq{grid-template-columns:1fr 2.5fr;align-items:start}
+.two{grid-template-columns:1fr 1fr}.teaser{grid-template-columns:2.7fr 1fr;align-items:center}.poster{display:block}
+.stairs{grid-template-columns:repeat(5,1fr);align-items:end}.stairs li{min-height:calc(12rem + var(--i)*1.5rem)}.slots{grid-template-columns:repeat(6,1fr)}}
+@media(prefers-reduced-motion:no-preference){.logo i{animation:drop .35s backwards;animation-delay:calc((3 - var(--y))*50ms + var(--x)*20ms)}.btn[data-cta="daftar"]:not(.dk){animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 3s ease-in-out infinite}
+.motion .rise{opacity:0;transform:translateY(24px);transition:opacity .5s calc(var(--i,0)*.1s),transform .5s calc(var(--i,0)*.1s),translate .2s}.motion .rise.in{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-60px)}}@keyframes bob{50%{transform:translateY(-12px)}}
+@media(max-width:799px){
+.cta{flex-direction:column}#count{display:flex}.brick .btn{display:block}
+.stairs li{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-content:center}
+.stairs li>b{grid-row:1/span 3;align-self:center}.stairs h3{margin:0}.stairs em{justify-self:start}.stairs br{display:none}}
+.bit{position:fixed;z-index:99;height:12px;pointer-events:none;border-radius:2px;box-shadow:0 2px 0 #01054f}
+.bit::before{content:"";position:absolute;left:2px;right:2px;top:-4px;height:4px;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px)}
+.hero{position:relative;overflow:hidden;background:var(--blue)}.hero>*{position:relative;z-index:1}
+.hero>.studs{position:absolute;inset:-400px 0 0;z-index:0;background:radial-gradient(circle,transparent 8px,#ffffff1c 9px 11px,transparent 12px) 0 0/44px 44px}
+.logo{display:grid;grid-template-columns:repeat(6,1fr);aspect-ratio:124/67}.logo i{background:url(/assets/logotype.webp) calc(var(--x)*20%) calc(var(--y)*33.333%)/600% 400%}
+.stage{width:100%;max-width:440px;margin:1.5rem auto 0}.stage img{display:block;width:86%;margin:auto}
+.float{position:absolute;inset:0;z-index:2;pointer-events:none}.float .fb{position:absolute;width:58px;height:32px;padding:0}.fb::before{left:7px;width:44px}
+.f0{left:0;top:8%;rotate:12deg}.f1{right:2%;top:0;rotate:-12deg}.f2{left:0;top:52%;rotate:-14deg}.f3{right:0;top:56%;rotate:9deg}
+.wall{position:relative;z-index:1;margin-top:-22px}.wall div{display:flex;height:42px}.wall i{flex:1;background:#fff;border:2px solid var(--navy);border-radius:4px}
+.two>.brick{transition:translate .2s}.two>.brick:hover{translate:0 -4px}.two>.brick:active{translate:0 3px}.btn:active{transform:translateY(4px)}
+@keyframes pulse{50%{scale:1.05}}
+</style>
+</body></html>
