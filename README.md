@@ -2,11 +2,17 @@
 
 ### Empowering Ideas into Digital Reality
 
-\<p align="center">   \<strong>🚀 Official Website — IT Competition 9.0\</strong>\<br>   Himpunan Mahasiswa Teknik Informatika\<br>   Universitas Dian Nuswantoro \</p>
+<p align="center">
+  <strong>🚀 Official Website — IT Competition 9.0</strong><br>
+  Himpunan Mahasiswa Teknik Informatika<br>
+  Universitas Dian Nuswantoro
+</p>
+
+<p align="center">
+  🟦 🟨 🟥 ⬜ 🟦 🟨 🟥
+</p>
 
 ---
-
-\<p align="center">   🟦 🟨 🟥 ⬜ 🟦 🟨 🟥 \</p>
 
 ## 🧩 ABOUT THE PROJECT
 
@@ -14,20 +20,18 @@
 
 This website is designed with a modern LEGO-inspired pixel art concept, combining interactive elements, playful animations, and a responsive layout.
 
-Our mission:
-
 > **Empowering Ideas into Digital Reality.**
 
 ## 🧱 TECH STACK
 
-| Technology   | Description               |
-| ------------ | ------------------------- |
-| Astro.js     | Modern web framework      |
-| HTML5        | Website structure         |
-| CSS3         | Styling and animations    |
-| JavaScript   | Interactive functionality |
-| Simple Icons | Social media icons        |
-| Google Fonts | Nunito & Pixelify Sans    |
+| Technology | Description |
+|---|---|
+| Astro.js | Modern web framework |
+| HTML5 | Website structure |
+| CSS3 | Styling and animations |
+| JavaScript | Interactive functionality |
+| Simple Icons | Social media icons |
+| Google Fonts | Nunito & Pixelify Sans |
 
 ## 🎮 FEATURES
 
@@ -74,8 +78,7 @@ it-competition-9/
 
 ## ⚙️ INSTALLATION
 
-Make sure you have installed:
-
+Requirements:
 - Node.js
 - npm
 - Git
@@ -83,13 +86,13 @@ Make sure you have installed:
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
+git clone https://github.com/zoozcode/itc9.0.git
 ```
 
 ### 2. Enter Project Directory
 
 ```bash
-cd REPOSITORY
+cd itc9.0
 ```
 
 ### 3. Install Dependencies
@@ -116,13 +119,13 @@ http://localhost:4321
 npm run build
 ```
 
-The production files will be generated inside:
+Production files will be generated inside:
 
 ```text
 dist/
 ```
 
-To preview the production build:
+Preview production build:
 
 ```bash
 npm run preview
@@ -130,39 +133,37 @@ npm run preview
 
 ## 🔄 HOW TO PULL UPDATES FROM GITHUB
 
-If you have already cloned the repository and want to download the latest updates:
+Already cloned the repository? Follow these steps to get the latest updates.
 
-### Step 1 — Open Terminal
+### 1. Open VS Code Terminal
 
-Open your project folder in VS Code.
+Make sure your terminal is inside the project directory.
 
-### Step 2 — Check Current Branch
+### 2. Check Git Status
 
 ```bash
-git branch
+git status
 ```
 
-### Step 3 — Pull Latest Changes
+### 3. Pull Latest Changes
 
 ```bash
 git pull origin main
 ```
 
-### Step 4 — Update Dependencies
-
-If `package.json` or `package-lock.json` has changed:
+### 4. Update Dependencies
 
 ```bash
 npm install
 ```
 
-### Step 5 — Run the Website
+### 5. Run Website
 
 ```bash
 npm run dev
 ```
 
-**Important:** If you have local changes, commit or safely stash them before pulling updates. Resolve any merge conflicts if Git reports them.
+> **Note:** Commit or stash your local changes before pulling if they might conflict with remote updates.
 
 ## 🎨 WEBSITE CONFIGURATION
 
@@ -172,18 +173,16 @@ All website configuration is managed through:
 src/data/site.js
 ```
 
-Update the following information:
-
-| Configuration    | Description                   |
-| ---------------- | ----------------------------- |
+| Configuration | Description |
+|---|---|
 | Registration URL | Competition registration link |
-| Guidebook URL    | Download guidebook link       |
-| Video URL        | Competition teaser video      |
-| GA ID            | Google Analytics tracking ID  |
-| Deadline         | Registration closing date     |
-| Timeline         | Competition schedule          |
-| FAQ              | Frequently asked questions    |
-| Contacts         | Committee contact information |
+| Guidebook URL | Download guidebook link |
+| Video URL | Competition teaser video |
+| GA ID | Google Analytics tracking ID |
+| Deadline | Registration closing date |
+| Timeline | Competition schedule |
+| FAQ | Frequently asked questions |
+| Contacts | Committee contact information |
 
 Make sure all URLs and event information are valid before deployment.
 
@@ -211,7 +210,7 @@ git status
 
 ## 🚀 DEPLOYMENT
 
-The project can be deployed using platforms that support Astro static builds, such as:
+The project supports static deployment platforms such as:
 
 - Vercel
 - Netlify
@@ -233,25 +232,25 @@ For GitHub Pages deployment, configure Astro's `site` and `base` settings accord
 
 ## 🏛️ ORGANIZER
 
-**Himpunan Mahasiswa Teknik Informatika (HMTI)**
+**Himpunan Mahasiswa Teknik Informatika (HMTI)**  
 Universitas Dian Nuswantoro
 
 Part of **Dinus Fest 2027**
 
-🌐 Website: [https://hmtiudinus.org](https://hmtiudinus.org)
-📸 Instagram: [https://instagram.com/hmtiudinus](https://instagram.com/hmtiudinus)
+🌐 Website: https://hmtiudinus.org  
+📸 Instagram: https://instagram.com/hmtiudinus
 
 ---
 
-\<p align="center">
-&#x20; 🧱 BUILT WITH CREATIVITY & TECHNOLOGY 🧱
-\</p>
+<p align="center">
+  🧱 <strong>BUILT WITH CREATIVITY & TECHNOLOGY</strong> 🧱
+</p>
 
-\<p align="center">
-&#x20; \<strong>IT COMPETITION 9.0\</strong>\<br>
-&#x20; Empowering Ideas into Digital Reality.
-\</p>
+<p align="center">
+  <strong>IT COMPETITION 9.0</strong><br>
+  Empowering Ideas into Digital Reality.
+</p>
 
-\<p align="center">
-&#x20; © 2027 HMTI UDINUS. All Rights Reserved.
-\</p>
+<p align="center">
+  © 2027 HMTI UDINUS. All Rights Reserved.
+</p>
